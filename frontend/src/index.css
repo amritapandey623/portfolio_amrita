@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-void: #0a0f2c;
+  --color-void-2: #0f1738;
+  --color-rose: #c2185b;
+  --color-rose-glow: #ff4d94;
+  --color-ice: #e8f0ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-[#0A0F2C] text-slate-200 antialiased;
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, #c2185b 45%, transparent);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .neo-inset {
+    box-shadow:
+      inset 4px 4px 12px rgba(0, 0, 0, 0.45),
+      inset -3px -3px 10px rgba(194, 24, 91, 0.08);
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, #f8fbff 0%, #ffb3d4 40%, #c2185b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(194, 24, 91, 0.35),
+      0 0 40px rgba(194, 24, 91, 0.25);
+  }
+}

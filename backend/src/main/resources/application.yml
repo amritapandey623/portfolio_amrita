@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: portfolio-api
+  data:
+    mongodb:
+      # Prefer MONGODB_URI from env (see backend/.env.example or run.ps1). Fallback: local MongoDB.
+      uri: ${MONGODB_URI:mongodb://localhost:27017/portfolio}
+      auto-index-creation: true
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+# Optional: email you when someone submits /contact (Gmail needs an App Password if 2FA is on).
+portfolio:
+  mail:
+    enabled: ${MAIL_NOTIFICATIONS_ENABLED:false}
+    notify-to: ${NOTIFY_EMAIL:amritapandey3210@gmail.com}

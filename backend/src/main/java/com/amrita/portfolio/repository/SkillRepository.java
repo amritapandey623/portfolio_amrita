@@ -1,0 +1,7 @@
+package com.amrita.portfolio.repository;
+
+import com.amrita.portfolio.model.Skill;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+public interface SkillRepository extends MongoRepository<Skill, String> {
+}
